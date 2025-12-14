@@ -1,0 +1,76 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.button {
+  @include transition(all);
+  font-weight: 500;
+  border-radius: $border-radius;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.primary {
+  background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+  color: white;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, $primary-dark 0%, $secondary-color 100%);
+  }
+}
+
+.secondary {
+  background: $surface-color;
+  color: $primary-color;
+  border: 1px solid $border-color;
+
+  &:hover:not(:disabled) {
+    background: $hover-bg;
+  }
+}
+
+.danger {
+  background: $error-color;
+  color: white;
+
+  &:hover:not(:disabled) {
+    background: darken($error-color, 5%);
+  }
+}
+
+.small {
+  padding: $spacing-xs $spacing-sm;
+  font-size: $font-size-sm;
+}
+
+.medium {
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-base;
+}
+
+.large {
+  padding: $spacing-md $spacing-lg;
+  font-size: $font-size-lg;
+}

@@ -1,0 +1,50 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.uploader {
+  margin-bottom: $spacing-md;
+}
+
+.fileInput {
+  display: none;
+}
+
+.uploadArea {
+  display: block;
+  border: 2px dashed $border-color;
+  border-radius: $border-radius;
+  padding: $spacing-xl;
+  text-align: center;
+  cursor: pointer;
+  @include transition;
+
+  &:hover {
+    border-color: $primary-color;
+    background: $hover-bg;
+  }
+}
+
+.uploadContent {
+  @include flex-center;
+  @include flex-column;
+  gap: $spacing-sm;
+}
+
+.uploadIcon {
+  font-size: 3rem;
+  color: $primary-color;
+}
+
+.hint {
+  font-size: $font-size-sm;
+  color: $text-muted;
+}
+
+.error {
+  margin-top: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  background: lighten($error-color, 35%);
+  color: $error-color;
+  border-radius: $border-radius;
+  font-size: $font-size-sm;
+}

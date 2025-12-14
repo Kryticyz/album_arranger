@@ -1,0 +1,25 @@
+@use '../../styles/variables' as *;
+
+.header {
+  background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+  color: white;
+  padding: $spacing-md $spacing-lg;
+  box-shadow: $shadow-md;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-size: $font-size-xl;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: none;
+    opacity: 0.9;
+  }
+}

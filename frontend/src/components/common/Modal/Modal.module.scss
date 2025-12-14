@@ -1,0 +1,82 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  @include flex-center;
+  z-index: $z-index-modal;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.modal {
+  background: $surface-color;
+  border-radius: $border-radius-lg;
+  max-width: 500px;
+  width: 90%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: $shadow-lg;
+  animation: slideUp 0.2s ease-in-out;
+}
+
+.header {
+  @include flex-between;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1px solid $border-color;
+
+  h2 {
+    margin: 0;
+    font-size: $font-size-xl;
+  }
+}
+
+.closeButton {
+  @include button-reset;
+  font-size: 2rem;
+  width: 32px;
+  height: 32px;
+  @include flex-center;
+  border-radius: 50%;
+  color: $text-muted;
+  @include transition;
+
+  &:hover {
+    background: $hover-bg;
+    color: $text-color;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.content {
+  padding: $spacing-lg;
+  overflow-y: auto;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

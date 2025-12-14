@@ -1,0 +1,33 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.item {
+  @include flex-between;
+  padding: $spacing-md;
+  background: $surface-color;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  margin-bottom: $spacing-xs;
+  cursor: grab;
+  @include transition;
+
+  &:hover {
+    background: $hover-bg;
+    border-color: $primary-color;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.handle {
+  color: $text-muted;
+  font-size: 1.2rem;
+  margin-right: $spacing-sm;
+}
+
+.title {
+  flex: 1;
+  font-weight: 500;
+}

@@ -1,0 +1,95 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.player {
+  h3 {
+    margin-bottom: $spacing-md;
+  }
+}
+
+.songInfo {
+  margin-bottom: $spacing-lg;
+  padding: $spacing-md;
+  background: $hover-bg;
+  border-radius: $border-radius;
+}
+
+.title {
+  font-weight: 600;
+  margin-bottom: $spacing-xs;
+}
+
+.index {
+  font-size: $font-size-sm;
+  color: $text-muted;
+}
+
+.controls {
+  @include flex-center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+
+  button {
+    @include button-reset;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: $hover-bg;
+    @include transition;
+    font-size: 1.2rem;
+
+    &:hover:not(:disabled) {
+      background: $primary-color;
+      color: white;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.playButton {
+  width: 56px !important;
+  height: 56px !important;
+  background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%) !important;
+  color: white !important;
+  font-size: 1.5rem !important;
+}
+
+.seekBar {
+  @include flex-between;
+  gap: $spacing-sm;
+  align-items: center;
+  font-size: $font-size-sm;
+  color: $text-muted;
+}
+
+.slider {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: $border-color;
+  outline: none;
+  -webkit-appearance: none;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: $primary-color;
+    cursor: pointer;
+  }
+
+  &::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: $primary-color;
+    cursor: pointer;
+    border: none;
+  }
+}

@@ -1,0 +1,42 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.list {
+  margin-top: $spacing-lg;
+
+  h3 {
+    margin-bottom: $spacing-md;
+    color: $text-light;
+  }
+}
+
+.songs {
+  @include flex-column;
+  gap: $spacing-xs;
+}
+
+.songItem {
+  padding: $spacing-md;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  @include transition;
+
+  &:hover {
+    background: $hover-bg;
+  }
+}
+
+.songInfo {
+  @include flex-column;
+  gap: $spacing-xs;
+}
+
+.title {
+  font-weight: 500;
+  color: $text-color;
+}
+
+.meta {
+  font-size: $font-size-sm;
+  color: $text-muted;
+}

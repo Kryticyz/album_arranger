@@ -1,0 +1,52 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.editor {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  @include flex-between;
+  margin-bottom: $spacing-xl;
+  gap: $spacing-md;
+}
+
+.nameInput {
+  flex: 1;
+  padding: $spacing-sm $spacing-md;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  font-size: $font-size-xl;
+  font-weight: 600;
+
+  &:focus {
+    @include focus-ring;
+    border-color: $primary-color;
+  }
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: $spacing-lg;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.songList {
+  @include card;
+
+  h2 {
+    margin-bottom: $spacing-md;
+  }
+}
+
+.player {
+  @include card;
+  position: sticky;
+  top: $spacing-lg;
+  height: fit-content;
+}

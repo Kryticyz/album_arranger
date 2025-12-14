@@ -1,0 +1,31 @@
+# Backend
+backend/data/*.db
+backend/storage/songs/*
+backend/storage/covers/*
+!backend/storage/songs/.gitkeep
+!backend/storage/covers/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# Build outputs
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+.claude
